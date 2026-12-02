@@ -3,7 +3,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 # Build stage
 # ──────────────────────────────────────────────────────────────────────────────
-FROM golang:1.25-alpine AS build
+FROM golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS build
 
 ARG VERSION=dev
 ENV CGO_ENABLED=0 GOOS=linux GOFLAGS=-trimpath
