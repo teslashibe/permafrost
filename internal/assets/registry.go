@@ -61,9 +61,9 @@ func (a Asset) AsAsset() types.Asset {
 
 // Registry holds the parsed asset list. Safe to share by value (read-only).
 type Registry struct {
-	Version int
+	Version  int
 	Defaults Defaults
-	Assets  []Asset
+	Assets   []Asset
 
 	bySymbol map[string]Asset
 }
@@ -105,7 +105,7 @@ func (r Registry) Symbols() []string {
 
 // rawFile mirrors the YAML schema 1:1.
 type rawFile struct {
-	Version  int      `yaml:"version"`
+	Version  int         `yaml:"version"`
 	Defaults rawDefaults `yaml:"defaults"`
 	Assets   []rawAsset  `yaml:"assets"`
 }
@@ -132,7 +132,6 @@ type rawAsset struct {
 // Embedded copy of the curated registry shipped with the binary.
 //
 //go:generate go run ./internal/assets/cmd/embed
-//
 //revive:disable-next-line:line-length-limit
 var Embedded = mustEmbed()
 
@@ -165,7 +164,7 @@ func validate(raw rawFile) (Registry, error) {
 		return Registry{}, fmt.Errorf("assets: unsupported version %d (want 1)", raw.Version)
 	}
 	out := Registry{
-		Version: raw.Version,
+		Version:  raw.Version,
 		Defaults: Defaults{HedgeRatio: raw.Defaults.HedgeRatio},
 		bySymbol: make(map[string]Asset, len(raw.Assets)),
 	}

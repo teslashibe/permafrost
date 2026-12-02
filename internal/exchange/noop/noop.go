@@ -60,8 +60,8 @@ func (v *Venue) Cancel(_ context.Context, id types.OrderID) error {
 	return nil
 }
 
-func (v *Venue) Positions(_ context.Context) ([]types.Position, error)         { return nil, nil }
-func (v *Venue) Balances(_ context.Context) ([]types.Balance, error)           { return nil, nil }
+func (v *Venue) Positions(_ context.Context) ([]types.Position, error) { return nil, nil }
+func (v *Venue) Balances(_ context.Context) ([]types.Balance, error)   { return nil, nil }
 func (v *Venue) FundingRates(_ context.Context, _ []string) ([]types.FundingRate, error) {
 	return nil, nil
 }

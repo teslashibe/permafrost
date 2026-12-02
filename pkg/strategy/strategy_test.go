@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"github.com/teslashibe/permafrost/pkg/strategy"
-	_ "github.com/teslashibe/permafrost/strategies/noop"
 	"github.com/teslashibe/permafrost/pkg/types"
+	_ "github.com/teslashibe/permafrost/strategies/noop"
 )
 
 func TestRegistry(t *testing.T) {

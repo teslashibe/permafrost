@@ -10,8 +10,8 @@ import (
 type Position struct {
 	Venue        string          `json:"venue"`
 	Symbol       string          `json:"symbol"`
-	Qty          decimal.Decimal `json:"qty"`            // signed: positive = long, negative = short
-	EntryPrice   decimal.Decimal `json:"entry_price"`    // VWAP entry
+	Qty          decimal.Decimal `json:"qty"`         // signed: positive = long, negative = short
+	EntryPrice   decimal.Decimal `json:"entry_price"` // VWAP entry
 	MarkPrice    decimal.Decimal `json:"mark_price"`
 	LiqPrice     decimal.Decimal `json:"liq_price"`
 	Leverage     decimal.Decimal `json:"leverage"`
@@ -45,9 +45,9 @@ const (
 type BasisLeg struct {
 	Kind     BasisLegKind    `json:"kind"`
 	Asset    Asset           `json:"asset"`
-	Symbol   string          `json:"symbol"`              // perp symbol (perp leg) or "" (spot leg)
-	Qty      decimal.Decimal `json:"qty"`                 // base-asset units, unsigned
-	AvgPrice decimal.Decimal `json:"avg_price"`           // entry VWAP in USDC
+	Symbol   string          `json:"symbol"`    // perp symbol (perp leg) or "" (spot leg)
+	Qty      decimal.Decimal `json:"qty"`       // base-asset units, unsigned
+	AvgPrice decimal.Decimal `json:"avg_price"` // entry VWAP in USDC
 }
 
 // BasisLegKind labels a leg as spot (long, on-chain) or perp (short, venue).
@@ -65,7 +65,7 @@ const (
 type BasisPosition struct {
 	ID               string             `json:"id"`
 	AgentID          string             `json:"agent_id"`
-	Underlying       string             `json:"underlying"`        // canonical symbol, e.g. "WIF"
+	Underlying       string             `json:"underlying"` // canonical symbol, e.g. "WIF"
 	State            BasisPositionState `json:"state"`
 	Legs             []BasisLeg         `json:"legs"`
 	OpenedAt         time.Time          `json:"opened_at"`

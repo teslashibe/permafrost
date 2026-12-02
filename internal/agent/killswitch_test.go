@@ -111,9 +111,9 @@ func (s *stubPositionVenue) Positions(_ context.Context) ([]types.Position, erro
 func TestFlattenPositions_ShortAndLong(t *testing.T) {
 	inner := exchangenoop.New()
 	venue := &stubPositionVenue{Venue: inner, positions: []types.Position{
-		{Venue: "noop", Symbol: "WIF", Qty: decimal.NewFromInt(-100)},  // short
-		{Venue: "noop", Symbol: "BONK", Qty: decimal.NewFromInt(50)},   // long
-		{Venue: "noop", Symbol: "POPCAT", Qty: decimal.NewFromInt(0)},  // flat
+		{Venue: "noop", Symbol: "WIF", Qty: decimal.NewFromInt(-100)}, // short
+		{Venue: "noop", Symbol: "BONK", Qty: decimal.NewFromInt(50)},  // long
+		{Venue: "noop", Symbol: "POPCAT", Qty: decimal.NewFromInt(0)}, // flat
 	}}
 
 	if err := flattenPositions(context.Background(), "ag-test", venue, silentLogger()); err != nil {

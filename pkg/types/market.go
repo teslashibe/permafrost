@@ -72,8 +72,8 @@ type MarketEvent struct {
 
 // MarketSnapshot is the consolidated view of one symbol at decision time.
 type MarketSnapshot struct {
-	Time     time.Time              `json:"time"`
-	Symbols  map[string]SymbolSnap  `json:"symbols"` // keyed by symbol
+	Time    time.Time             `json:"time"`
+	Symbols map[string]SymbolSnap `json:"symbols"` // keyed by symbol
 }
 
 // SymbolSnap collects everything a strategy needs to know about one symbol.

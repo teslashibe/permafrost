@@ -21,8 +21,8 @@ func init() { addCommandFactory(newReconcileCmd) }
 
 func newReconcileCmd() *cobra.Command {
 	var (
-		agentID   string
-		jsonOut   bool
+		agentID     string
+		jsonOut     bool
 		failOnDrift bool
 	)
 	cmd := &cobra.Command{

@@ -18,8 +18,8 @@ const Name = "noop"
 
 // SwapVenue is a deterministic stub.
 type SwapVenue struct {
-	mu     sync.Mutex
-	swaps  []types.Quote
+	mu    sync.Mutex
+	swaps []types.Quote
 }
 
 // New constructs a fresh stub.

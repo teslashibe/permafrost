@@ -7,9 +7,9 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
 	walletnoop "github.com/teslashibe/permafrost/internal/wallet/noop"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 func TestNew_Validation(t *testing.T) {

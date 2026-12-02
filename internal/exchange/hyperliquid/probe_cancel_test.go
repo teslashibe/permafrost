@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 // TestLive_CancelByOID is a one-off helper to clean up an order placed by

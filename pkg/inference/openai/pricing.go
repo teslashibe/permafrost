@@ -17,24 +17,24 @@ type modelPrice struct {
 // pricing source for accurate accounting.
 var pricing = map[string]modelPrice{
 	// OpenAI
-	"gpt-5":              {InputPerM: 5.00, OutputPerM: 15.00},
-	"gpt-5-mini":         {InputPerM: 0.25, OutputPerM: 1.00},
-	"gpt-4o":             {InputPerM: 2.50, OutputPerM: 10.00},
-	"gpt-4o-mini":        {InputPerM: 0.15, OutputPerM: 0.60},
-	"o3":                 {InputPerM: 2.00, OutputPerM: 8.00},
-	"o3-mini":            {InputPerM: 1.10, OutputPerM: 4.40},
+	"gpt-5":                  {InputPerM: 5.00, OutputPerM: 15.00},
+	"gpt-5-mini":             {InputPerM: 0.25, OutputPerM: 1.00},
+	"gpt-4o":                 {InputPerM: 2.50, OutputPerM: 10.00},
+	"gpt-4o-mini":            {InputPerM: 0.15, OutputPerM: 0.60},
+	"o3":                     {InputPerM: 2.00, OutputPerM: 8.00},
+	"o3-mini":                {InputPerM: 1.10, OutputPerM: 4.40},
 	"text-embedding-3-small": {InputPerM: 0.02},
 	"text-embedding-3-large": {InputPerM: 0.13},
 
 	// Anthropic via OpenRouter / native
-	"claude-sonnet-4.5":     {InputPerM: 3.00, OutputPerM: 15.00},
-	"claude-opus-4.1":       {InputPerM: 15.00, OutputPerM: 75.00},
-	"claude-3.7-sonnet":     {InputPerM: 3.00, OutputPerM: 15.00},
-	"claude-3.5-sonnet":     {InputPerM: 3.00, OutputPerM: 15.00},
-	"claude-3.5-haiku":      {InputPerM: 0.80, OutputPerM: 4.00},
+	"claude-sonnet-4.5": {InputPerM: 3.00, OutputPerM: 15.00},
+	"claude-opus-4.1":   {InputPerM: 15.00, OutputPerM: 75.00},
+	"claude-3.7-sonnet": {InputPerM: 3.00, OutputPerM: 15.00},
+	"claude-3.5-sonnet": {InputPerM: 3.00, OutputPerM: 15.00},
+	"claude-3.5-haiku":  {InputPerM: 0.80, OutputPerM: 4.00},
 
 	// Google
-	"gemini-2.5-pro":  {InputPerM: 1.25, OutputPerM: 10.00},
+	"gemini-2.5-pro":   {InputPerM: 1.25, OutputPerM: 10.00},
 	"gemini-2.5-flash": {InputPerM: 0.30, OutputPerM: 2.50},
 
 	// Open / hosted-OSS (typical Groq/Together pricing)

@@ -9,8 +9,8 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/teslashibe/permafrost/internal/swap/jupiter"
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 func init() { addCommandFactory(newSwapCmd) }
@@ -58,13 +58,13 @@ func newSwapQuoteCmd() *cobra.Command {
 			}
 
 			venueCfg := jupiter.Config{
-				RPCURL:                  g.Config.Solana.RPCURL,
-				JupiterAPIKey:           g.Config.Solana.JupiterAPIKey,
-				JupiterBaseURL:          g.Config.Solana.JupiterBaseURL,
-				Mode:                    jupiter.SubmitMode(defaultStr(g.Config.Solana.SubmitMode, string(jupiter.SubmitJito))),
-				JitoBundleURL:           g.Config.Solana.JitoBundleURL,
+				RPCURL:                   g.Config.Solana.RPCURL,
+				JupiterAPIKey:            g.Config.Solana.JupiterAPIKey,
+				JupiterBaseURL:           g.Config.Solana.JupiterBaseURL,
+				Mode:                     jupiter.SubmitMode(defaultStr(g.Config.Solana.SubmitMode, string(jupiter.SubmitJito))),
+				JitoBundleURL:            g.Config.Solana.JitoBundleURL,
 				PriorityFeeMicroLamports: g.Config.Solana.PriorityFeeMicroLamports,
-				PollTimeout:             time.Duration(g.Config.Solana.ConfirmationTimeoutSecs) * time.Second,
+				PollTimeout:              time.Duration(g.Config.Solana.ConfirmationTimeoutSecs) * time.Second,
 			}
 			v, err := jupiter.New(venueCfg, signer)
 			if err != nil {

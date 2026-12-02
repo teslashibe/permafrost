@@ -195,11 +195,11 @@ func parseL2Book(data json.RawMessage) (types.MarketEvent, bool) {
 
 func parseTrades(data json.RawMessage) (types.MarketEvent, bool) {
 	var trades []struct {
-		Coin  string `json:"coin"`
-		Side  string `json:"side"` // "B" | "A"
-		Px    string `json:"px"`
-		Sz    string `json:"sz"`
-		Time  int64  `json:"time"`
+		Coin string `json:"coin"`
+		Side string `json:"side"` // "B" | "A"
+		Px   string `json:"px"`
+		Sz   string `json:"sz"`
+		Time int64  `json:"time"`
 	}
 	if err := json.Unmarshal(data, &trades); err != nil || len(trades) == 0 {
 		return types.MarketEvent{}, false

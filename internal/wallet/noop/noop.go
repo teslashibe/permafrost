@@ -8,8 +8,8 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 // Signer is a deterministic stub.
@@ -25,8 +25,8 @@ func NewSigner(chain types.ChainID) *Signer {
 	return &Signer{chain: chain, addr: "noop_" + hex.EncodeToString(h[:8])}
 }
 
-func (s *Signer) Address() string                                  { return s.addr }
-func (s *Signer) Chain() types.ChainID                             { return s.chain }
+func (s *Signer) Address() string      { return s.addr }
+func (s *Signer) Chain() types.ChainID { return s.chain }
 func (s *Signer) Sign(_ context.Context, payload []byte) ([]byte, error) {
 	h := sha256.Sum256(append([]byte(s.addr+":"), payload...))
 	return h[:], nil

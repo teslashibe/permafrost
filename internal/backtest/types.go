@@ -32,10 +32,10 @@ type FundingTick struct {
 
 // Costs models the per-trade frictions applied during the simulation.
 type Costs struct {
-	PerpFeeBps     int             // taker fee on Hyperliquid in bps
-	SwapFeeBps     int             // DEX fee in bps
-	GasUSDPerSwap  decimal.Decimal // priority fee + base gas per swap
-	SlippageBps    int             // simulated slippage on spot legs (bps)
+	PerpFeeBps    int             // taker fee on Hyperliquid in bps
+	SwapFeeBps    int             // DEX fee in bps
+	GasUSDPerSwap decimal.Decimal // priority fee + base gas per swap
+	SlippageBps   int             // simulated slippage on spot legs (bps)
 }
 
 // Defaults applies conservative defaults.
@@ -57,7 +57,7 @@ func (c *Costs) Defaults() {
 // Trade is one backtested swap+order pair.
 type Trade struct {
 	Time     time.Time
-	Action   string          // "open" | "close"
+	Action   string // "open" | "close"
 	Symbol   string
 	Notional decimal.Decimal
 	Funding  decimal.Decimal // funding paid/received over the position's lifetime
@@ -67,19 +67,19 @@ type Trade struct {
 
 // Result summarises a backtest.
 type Result struct {
-	Start          time.Time
-	End            time.Time
-	StartingNAV    decimal.Decimal
-	EndingNAV      decimal.Decimal
-	TotalReturn    decimal.Decimal // (End/Start) - 1
-	MaxDrawdown    decimal.Decimal // fraction
-	NumDecisions   int
-	NumOpens       int
-	NumCloses      int
-	TotalFunding   decimal.Decimal
-	TotalFees      decimal.Decimal
-	NAVCurve       []NAVPoint
-	Trades         []Trade
+	Start        time.Time
+	End          time.Time
+	StartingNAV  decimal.Decimal
+	EndingNAV    decimal.Decimal
+	TotalReturn  decimal.Decimal // (End/Start) - 1
+	MaxDrawdown  decimal.Decimal // fraction
+	NumDecisions int
+	NumOpens     int
+	NumCloses    int
+	TotalFunding decimal.Decimal
+	TotalFees    decimal.Decimal
+	NAVCurve     []NAVPoint
+	Trades       []Trade
 }
 
 // NAVPoint is one entry in the NAV curve.

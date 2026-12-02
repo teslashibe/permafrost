@@ -35,11 +35,11 @@ const (
 // keystoreFile is the on-disk JSON representation. Public addresses are
 // stored in clear so they can be listed without unlocking the file.
 type keystoreFile struct {
-	Version    int               `json:"version"`
-	KDF        kdfParams         `json:"kdf"`
-	Nonce      string            `json:"nonce"`      // base64
-	Ciphertext string            `json:"ciphertext"` // base64
-	Addresses  []addressEntry    `json:"addresses"`
+	Version    int            `json:"version"`
+	KDF        kdfParams      `json:"kdf"`
+	Nonce      string         `json:"nonce"`      // base64
+	Ciphertext string         `json:"ciphertext"` // base64
+	Addresses  []addressEntry `json:"addresses"`
 }
 
 type kdfParams struct {

@@ -403,16 +403,16 @@ WHERE agent_id = $1 AND state = 'closed';`
 
 // PersistNAVSnapshotInput is one row in agent_nav_snapshots.
 type PersistNAVSnapshotInput struct {
-	Time                time.Time
-	AgentID             string
-	NAVUSDC             decimal.Decimal
-	SpotValueUSDC       decimal.Decimal
-	PerpUnrealizedUSDC  decimal.Decimal
-	FundingAccruedUSDC  decimal.Decimal
-	RealizedPnLUSDC     decimal.Decimal
-	CumulativeGasUSDC   decimal.Decimal
-	OpenPositions       int
-	PositionsJSON       []byte // serialised []pnl.BasisValuation
+	Time               time.Time
+	AgentID            string
+	NAVUSDC            decimal.Decimal
+	SpotValueUSDC      decimal.Decimal
+	PerpUnrealizedUSDC decimal.Decimal
+	FundingAccruedUSDC decimal.Decimal
+	RealizedPnLUSDC    decimal.Decimal
+	CumulativeGasUSDC  decimal.Decimal
+	OpenPositions      int
+	PositionsJSON      []byte // serialised []pnl.BasisValuation
 }
 
 // PersistNAVSnapshot inserts (or no-ops on dup) a NAV snapshot row.
@@ -440,16 +440,16 @@ ON CONFLICT (agent_id, time) DO NOTHING;`
 
 // NAVSnapshotRow is a single row read back from agent_nav_snapshots.
 type NAVSnapshotRow struct {
-	Time                time.Time
-	AgentID             string
-	NAVUSDC             decimal.Decimal
-	SpotValueUSDC       decimal.Decimal
-	PerpUnrealizedUSDC  decimal.Decimal
-	FundingAccruedUSDC  decimal.Decimal
-	RealizedPnLUSDC     decimal.Decimal
-	CumulativeGasUSDC   decimal.Decimal
-	OpenPositions       int
-	PositionsJSON       []byte
+	Time               time.Time
+	AgentID            string
+	NAVUSDC            decimal.Decimal
+	SpotValueUSDC      decimal.Decimal
+	PerpUnrealizedUSDC decimal.Decimal
+	FundingAccruedUSDC decimal.Decimal
+	RealizedPnLUSDC    decimal.Decimal
+	CumulativeGasUSDC  decimal.Decimal
+	OpenPositions      int
+	PositionsJSON      []byte
 }
 
 // LatestNAVSnapshot returns the most recent NAV snapshot for an agent,

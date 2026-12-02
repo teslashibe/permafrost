@@ -122,13 +122,13 @@ type SwapParams struct {
 	Slippage string // percent, e.g. "0.5" for 50bps. 1inch uses % not bps.
 
 	// Optional — a few of the most useful flags.
-	DisableEstimate    bool   // skip 1inch's tx simulation (we'll let RPC fail if it's bad)
-	AllowPartialFill   bool   // accept a less-than-full fill rather than revert
-	IncludeProtocols   bool   // include the route in the response (handy for logs)
-	IncludeGas         bool   // include estimated gas
-	Receiver           string // optional; default = From
-	Referrer           string // optional; for fee sharing
-	Permit             string // hex-encoded EIP-2612 permit; empty for plain approve flow
+	DisableEstimate  bool   // skip 1inch's tx simulation (we'll let RPC fail if it's bad)
+	AllowPartialFill bool   // accept a less-than-full fill rather than revert
+	IncludeProtocols bool   // include the route in the response (handy for logs)
+	IncludeGas       bool   // include estimated gas
+	Receiver         string // optional; default = From
+	Referrer         string // optional; for fee sharing
+	Permit           string // hex-encoded EIP-2612 permit; empty for plain approve flow
 }
 
 // SwapResponse is the subset of fields we use. tx is the executable

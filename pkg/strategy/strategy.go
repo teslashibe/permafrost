@@ -65,15 +65,15 @@ type WarmupInput struct {
 //   - Signals is opaque to the framework; strategies may populate it with
 //     LLM outputs or computed indicators between ticks.
 type DecisionInput struct {
-	AgentID         string
-	Now             time.Time
-	Market          types.MarketSnapshot
-	PerpPositions   []types.Position
-	SpotBalances    []types.WalletBalance
-	BasisPositions  []types.BasisPosition
-	Cash            map[string]types.Balance // keyed by location: "hyperliquid", "solana"
-	Signals         map[string]any
-	Limits          types.RiskLimits
+	AgentID        string
+	Now            time.Time
+	Market         types.MarketSnapshot
+	PerpPositions  []types.Position
+	SpotBalances   []types.WalletBalance
+	BasisPositions []types.BasisPosition
+	Cash           map[string]types.Balance // keyed by location: "hyperliquid", "solana"
+	Signals        map[string]any
+	Limits         types.RiskLimits
 }
 
 // Decision is a Strategy's response to one DecisionInput. The agent runtime

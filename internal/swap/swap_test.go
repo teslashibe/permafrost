@@ -18,7 +18,7 @@ func TestNoopSwapVenue(t *testing.T) {
 	out := types.Asset{Symbol: "WIF", Chain: types.ChainSolana, Mint: "WIFmint"}
 
 	q, err := v.Quote(ctx, types.QuoteRequest{
-		InToken: in,
+		InToken:  in,
 		OutToken: out,
 		Amount:   decimal.NewFromInt(100),
 		Mode:     types.QuoteExactIn,

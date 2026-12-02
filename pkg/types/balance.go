@@ -8,8 +8,8 @@ import (
 
 // Balance is a free/locked breakdown of a single asset on a single venue.
 type Balance struct {
-	Asset  string          `json:"asset"`   // e.g. "USDC"
-	Venue  string          `json:"venue"`   // venue name (hyperliquid, solana, ...)
+	Asset  string          `json:"asset"` // e.g. "USDC"
+	Venue  string          `json:"venue"` // venue name (hyperliquid, solana, ...)
 	Free   decimal.Decimal `json:"free"`
 	Locked decimal.Decimal `json:"locked"`
 }

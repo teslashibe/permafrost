@@ -18,17 +18,17 @@ import (
 // change one, change both. Field names are snake_case to match the
 // rest of the API and what the UI already expects.
 type AgentLite struct {
-	ID         string    `json:"id"`
-	Name       string    `json:"name"`
-	Strategy   string    `json:"strategy"`
-	PerpVenue  string    `json:"perp_venue"`
-	SpotVenue  string    `json:"spot_venue"`
-	Mode       string    `json:"mode"`
-	Status     string    `json:"status"`
-	AllocUSD   string    `json:"alloc_usd"`
-	Network    string    `json:"network"`
-	TickSecs   int       `json:"tick_secs"`
-	UpdatedAt  time.Time `json:"updated_at"`
+	ID        string    `json:"id"`
+	Name      string    `json:"name"`
+	Strategy  string    `json:"strategy"`
+	PerpVenue string    `json:"perp_venue"`
+	SpotVenue string    `json:"spot_venue"`
+	Mode      string    `json:"mode"`
+	Status    string    `json:"status"`
+	AllocUSD  string    `json:"alloc_usd"`
+	Network   string    `json:"network"`
+	TickSecs  int       `json:"tick_secs"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 // DecisionLite is the JSON shape returned by GET /v1/agents/:id/decisions.
@@ -41,14 +41,14 @@ type AgentLite struct {
 // "swaps=N orders=N cancels=N" tail emitted by Runtime.tick) or
 // reported as 0 when absent.
 type DecisionLite struct {
-	ID        string    `json:"id"`
-	AgentID   string    `json:"agent_id"`
-	TS        time.Time `json:"ts"`
-	Confidence float64  `json:"confidence"`
-	Notes     string    `json:"notes"`
-	NumOrders int       `json:"num_orders"`
-	NumSwaps  int       `json:"num_swaps"`
-	LLMUsed   bool      `json:"llm_used"`
+	ID         string    `json:"id"`
+	AgentID    string    `json:"agent_id"`
+	TS         time.Time `json:"ts"`
+	Confidence float64   `json:"confidence"`
+	Notes      string    `json:"notes"`
+	NumOrders  int       `json:"num_orders"`
+	NumSwaps   int       `json:"num_swaps"`
+	LLMUsed    bool      `json:"llm_used"`
 }
 
 // listAgentsHandler returns every agent in the database in newest-first

@@ -64,12 +64,12 @@ endpoint.`,
 // Devnet helper. Refuses to run against non-localhost RPCs.
 func newBittensorNoiseTraderCmd() *cobra.Command {
 	var (
-		fromURI       string
-		subnetsCSV    string
-		intervalSecs  int
-		minTAOFloat   float64
-		maxTAOFloat   float64
-		buyWeight     int
+		fromURI      string
+		subnetsCSV   string
+		intervalSecs int
+		minTAOFloat  float64
+		maxTAOFloat  float64
+		buyWeight    int
 	)
 	cmd := &cobra.Command{
 		Use:   "noise-trader",

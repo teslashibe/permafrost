@@ -22,9 +22,9 @@ const defaultBaseURL = "https://api.jup.ag"
 
 // Client is a thin HTTP client over Jupiter v1.
 type Client struct {
-	base    string
-	apiKey  string
-	http    *http.Client
+	base   string
+	apiKey string
+	http   *http.Client
 }
 
 // ClientOption configures a Client.
@@ -65,10 +65,10 @@ func NewClient(opts ...ClientOption) *Client {
 type QuoteResponse struct {
 	InputMint            string          `json:"inputMint"`
 	OutputMint           string          `json:"outputMint"`
-	InAmount             string          `json:"inAmount"`            // raw base units
-	OutAmount            string          `json:"outAmount"`           // raw base units, expected
+	InAmount             string          `json:"inAmount"`             // raw base units
+	OutAmount            string          `json:"outAmount"`            // raw base units, expected
 	OtherAmountThreshold string          `json:"otherAmountThreshold"` // min out (or max in)
-	SwapMode             string          `json:"swapMode"`            // "ExactIn" | "ExactOut"
+	SwapMode             string          `json:"swapMode"`             // "ExactIn" | "ExactOut"
 	SlippageBps          int             `json:"slippageBps"`
 	PriceImpactPct       string          `json:"priceImpactPct"`
 	RoutePlan            json.RawMessage `json:"routePlan"`
@@ -81,14 +81,14 @@ type QuoteResponse struct {
 
 // QuoteParams configures a /quote call.
 type QuoteParams struct {
-	InputMint         string
-	OutputMint        string
-	Amount            uint64 // base units
-	SlippageBps       int    // 50 = 0.5%
-	SwapMode          string // "ExactIn" (default) | "ExactOut"
-	OnlyDirectRoutes  bool
+	InputMint                  string
+	OutputMint                 string
+	Amount                     uint64 // base units
+	SlippageBps                int    // 50 = 0.5%
+	SwapMode                   string // "ExactIn" (default) | "ExactOut"
+	OnlyDirectRoutes           bool
 	RestrictIntermediateTokens bool
-	MaxAccounts       int
+	MaxAccounts                int
 }
 
 // Quote calls GET /swap/v1/quote and returns the parsed response. The raw
@@ -128,21 +128,21 @@ func (c *Client) Quote(ctx context.Context, p QuoteParams) (*QuoteResponse, erro
 
 // SwapParams configures a /swap call.
 type SwapParams struct {
-	QuoteResponse                json.RawMessage // raw bytes from Quote()
-	UserPublicKey                string          // base58
-	WrapAndUnwrapSOL             bool
-	UseSharedAccounts            bool
-	FeeAccount                   string
-	ComputeUnitPriceMicroLamports *uint64        // priority fee
-	AsLegacyTransaction          bool
-	DynamicComputeUnitLimit      bool
-	SkipUserAccountsRpcCalls     bool
+	QuoteResponse                 json.RawMessage // raw bytes from Quote()
+	UserPublicKey                 string          // base58
+	WrapAndUnwrapSOL              bool
+	UseSharedAccounts             bool
+	FeeAccount                    string
+	ComputeUnitPriceMicroLamports *uint64 // priority fee
+	AsLegacyTransaction           bool
+	DynamicComputeUnitLimit       bool
+	SkipUserAccountsRpcCalls      bool
 }
 
 // SwapResponse is the JSON shape returned by /swap/v1/swap.
 type SwapResponse struct {
-	SwapTransaction       string `json:"swapTransaction"`       // base64-encoded
-	LastValidBlockHeight  uint64 `json:"lastValidBlockHeight"`
+	SwapTransaction           string `json:"swapTransaction"` // base64-encoded
+	LastValidBlockHeight      uint64 `json:"lastValidBlockHeight"`
 	PrioritizationFeeLamports uint64 `json:"prioritizationFeeLamports"`
 }
 

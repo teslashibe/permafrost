@@ -251,10 +251,10 @@ func TestRelativeBps(t *testing.T) {
 		want           int
 	}{
 		{"0", "100", 0},
-		{"1", "100", 100},   // 1% = 100bps
-		{"0.5", "100", 50},  // 50bps
-		{"5", "100", 500},   // 5%
-		{"100", "0", 0},     // div-by-zero guard
+		{"1", "100", 100},  // 1% = 100bps
+		{"0.5", "100", 50}, // 50bps
+		{"5", "100", 500},  // 5%
+		{"100", "0", 0},    // div-by-zero guard
 	}
 	for _, tc := range tests {
 		got := relativeBps(d(tc.diff), d(tc.expected))

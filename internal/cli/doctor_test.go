@@ -240,4 +240,3 @@ func TestCheckEVMRPCs_NoChainsConfigured(t *testing.T) {
 		t.Errorf("expected single StatusSkip row; got %+v", results)
 	}
 }
-

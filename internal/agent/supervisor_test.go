@@ -10,7 +10,7 @@ import (
 
 type stubStrategy struct{}
 
-func (stubStrategy) Name() string                                          { return "stub" }
+func (stubStrategy) Name() string                                           { return "stub" }
 func (stubStrategy) Warmup(_ context.Context, _ strategy.WarmupInput) error { return nil }
 func (stubStrategy) Decide(_ context.Context, _ strategy.DecisionInput) (strategy.Decision, error) {
 	return strategy.Decision{}, nil

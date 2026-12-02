@@ -119,10 +119,10 @@ func TestBuildDeps_PerAgentNetworkPlumbed(t *testing.T) {
 		t.Fatal(err)
 	}
 	cases := []struct {
-		name           string
-		stored         Network
-		override       string
-		expectError    bool
+		name        string
+		stored      Network
+		override    string
+		expectError bool
 	}{
 		{"stored=mainnet, no override", NetworkMainnet, "", false},
 		{"stored=testnet, no override", NetworkTestnet, "", false},
@@ -369,10 +369,10 @@ func TestResolveInference(t *testing.T) {
 // Strategy-specific config parsing now lives inside each strategy.
 func TestDecimalFromAny(t *testing.T) {
 	cases := []any{
-		0.5,         // float64 (JSON default)
-		int(1),      // int (rare via flags)
-		int64(1),    // int64
-		"0.25",      // string
+		0.5,      // float64 (JSON default)
+		int(1),   // int (rare via flags)
+		int64(1), // int64
+		"0.25",   // string
 	}
 	for _, v := range cases {
 		if _, err := decimalFromAny(v); err != nil {

@@ -124,13 +124,13 @@ func TestPolicy_Allows_WhenInLimits(t *testing.T) {
 func TestMaxDrawdownBreaker(t *testing.T) {
 	b := MaxDrawdownBreaker{MaxFraction: d("0.10")}
 	cases := []struct {
-		name      string
-		hwm, nav  string
-		wantKind  types.VerdictKind
+		name     string
+		hwm, nav string
+		wantKind types.VerdictKind
 	}{
 		{"green", "1000", "1000", types.VerdictAllow},
-		{"warn", "1000", "915", types.VerdictWarn},   // 8.5% drawdown
-		{"halt", "1000", "880", types.VerdictBlock},  // 12% drawdown
+		{"warn", "1000", "915", types.VerdictWarn},  // 8.5% drawdown
+		{"halt", "1000", "880", types.VerdictBlock}, // 12% drawdown
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -181,7 +181,7 @@ func TestPolicy_Portfolio_BlocksOnFirstBreaker(t *testing.T) {
 	)
 	snap := types.PortfolioSnapshot{
 		HighWaterMark: d("1000"), NAV: d("700"), // 30% drawdown — block first
-		DailyPnL: d("-200"),                     // also over loss limit
+		DailyPnL: d("-200"), // also over loss limit
 	}
 	v := p.Portfolio(context.Background(), snap)
 	if !v.IsBlock() {

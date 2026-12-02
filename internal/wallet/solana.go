@@ -52,8 +52,8 @@ func (s *SolanaSigner) SecretKey() []byte {
 	return out
 }
 
-func (s *SolanaSigner) Address() string         { return s.addr }
-func (s *SolanaSigner) Chain() types.ChainID    { return types.ChainSolana }
+func (s *SolanaSigner) Address() string      { return s.addr }
+func (s *SolanaSigner) Chain() types.ChainID { return types.ChainSolana }
 
 func (s *SolanaSigner) Sign(_ context.Context, payload []byte) ([]byte, error) {
 	if s.priv == nil {

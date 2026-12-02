@@ -13,9 +13,9 @@ import (
 // Registry holds the configured Provider set, keyed by name. Construct one
 // with NewRegistry. The registry is safe for concurrent use.
 type Registry struct {
-	mu       sync.RWMutex
-	def      string
-	provs    map[string]Provider
+	mu    sync.RWMutex
+	def   string
+	provs map[string]Provider
 }
 
 // NewRegistry builds a Registry from configuration. It instantiates one

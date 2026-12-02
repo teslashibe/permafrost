@@ -27,13 +27,13 @@ const Name = "mock"
 //     the static Response after exhaustion.
 //   - If neither is supplied, Complete returns a stable empty Response.
 type Provider struct {
-	mu          sync.Mutex
-	queue       []inference.Response
-	static      *inference.Response
-	staticSet   bool
-	queueSet    bool
-	calls       []inference.Request
-	embedFn     func(inference.EmbedRequest) (inference.EmbedResponse, error)
+	mu        sync.Mutex
+	queue     []inference.Response
+	static    *inference.Response
+	staticSet bool
+	queueSet  bool
+	calls     []inference.Request
+	embedFn   func(inference.EmbedRequest) (inference.EmbedResponse, error)
 }
 
 // Option mutates Provider at construction time.

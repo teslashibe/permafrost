@@ -12,7 +12,7 @@ import (
 type Constructor func(cfg map[string]any) (Strategy, error)
 
 var (
-	regMu       sync.RWMutex
+	regMu        sync.RWMutex
 	constructors = map[string]Constructor{}
 )
 
