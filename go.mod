@@ -1,6 +1,6 @@
 module github.com/teslashibe/permafrost
 
-go 1.25.5
+go 1.26.11
 
 require (
 	github.com/centrifuge/go-substrate-rpc-client/v4 v4.2.1
