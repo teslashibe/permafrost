@@ -40,10 +40,10 @@ func stubRPC(t *testing.T, responses map[string]any) *httptest.Server {
 
 func TestClient_ChainIDAndBalance(t *testing.T) {
 	srv := stubRPC(t, map[string]any{
-		"eth_chainId":    "0x2105",                                                                  // 8453
-		"eth_getBalance": "0x16345785d8a0000",                                                       // 0.1 ETH
-		"eth_blockNumber": "0xabcd",                                                                 //
-		"eth_getTransactionCount": "0x7",                                                            //
+		"eth_chainId":             "0x2105",            // 8453
+		"eth_getBalance":          "0x16345785d8a0000", // 0.1 ETH
+		"eth_blockNumber":         "0xabcd",            //
+		"eth_getTransactionCount": "0x7",               //
 	})
 	c := NewClient(srv.URL, Chain{ID: types.ChainBase, NumericID: 8453, GasModel: GasModelEIP1559})
 

@@ -11,8 +11,8 @@ import (
 	"github.com/shopspring/decimal"
 
 	"github.com/teslashibe/permafrost/internal/exchange"
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 // ErrSignerRequired is returned when a write operation (Place/Cancel) is

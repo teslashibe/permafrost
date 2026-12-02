@@ -36,10 +36,10 @@ const (
 type TimeInForce string
 
 const (
-	TIFGTC TimeInForce = "gtc"  // good-til-cancelled
-	TIFIOC TimeInForce = "ioc"  // immediate-or-cancel
-	TIFFOK TimeInForce = "fok"  // fill-or-kill
-	TIFALO TimeInForce = "alo"  // add-liquidity-only (post-only)
+	TIFGTC TimeInForce = "gtc" // good-til-cancelled
+	TIFIOC TimeInForce = "ioc" // immediate-or-cancel
+	TIFFOK TimeInForce = "fok" // fill-or-kill
+	TIFALO TimeInForce = "alo" // add-liquidity-only (post-only)
 )
 
 // OrderIntent is what a Strategy proposes. The agent runtime is responsible
@@ -52,20 +52,20 @@ const (
 // where the spot OutToken.Symbol (e.g. "ETH-BASE") differs from the perp
 // Symbol (e.g. "ETH"). Single-chain strategies may leave it empty.
 type OrderIntent struct {
-	Venue       string          `json:"venue"`
-	Symbol      string          `json:"symbol"`
-	Side        Side            `json:"side"`
-	Type        OrderType       `json:"type"`
-	Price       decimal.Decimal `json:"price"`            // ignored for market orders
-	Size        decimal.Decimal `json:"size"`             // base-asset units
-	TIF         TimeInForce     `json:"tif"`
-	ReduceOnly  bool            `json:"reduce_only"`
-	ClientID    ClientOrderID   `json:"client_id"`        // set by runtime if empty
-	PositionID  string          `json:"position_id"`      // links order to a strategy_position
-	DecisionID  string          `json:"decision_id"`      // links order to an agent_decision
-	Slot        int             `json:"slot"`             // ordinal within a decision
-	BasisKey    string          `json:"basis_key,omitempty"`
-	Tag         string          `json:"tag,omitempty"`    // strategy-defined annotation
+	Venue      string          `json:"venue"`
+	Symbol     string          `json:"symbol"`
+	Side       Side            `json:"side"`
+	Type       OrderType       `json:"type"`
+	Price      decimal.Decimal `json:"price"` // ignored for market orders
+	Size       decimal.Decimal `json:"size"`  // base-asset units
+	TIF        TimeInForce     `json:"tif"`
+	ReduceOnly bool            `json:"reduce_only"`
+	ClientID   ClientOrderID   `json:"client_id"`   // set by runtime if empty
+	PositionID string          `json:"position_id"` // links order to a strategy_position
+	DecisionID string          `json:"decision_id"` // links order to an agent_decision
+	Slot       int             `json:"slot"`        // ordinal within a decision
+	BasisKey   string          `json:"basis_key,omitempty"`
+	Tag        string          `json:"tag,omitempty"` // strategy-defined annotation
 }
 
 // Notional returns the absolute notional value (price * size). For market
@@ -76,10 +76,10 @@ func (o OrderIntent) Notional() decimal.Decimal {
 
 // OrderAck is what a Venue returns after accepting an order.
 type OrderAck struct {
-	ID         OrderID       `json:"id"`
-	ClientID   ClientOrderID `json:"client_id"`
-	AcceptedAt time.Time     `json:"accepted_at"`
-	Status     OrderStatus   `json:"status"`
+	ID         OrderID         `json:"id"`
+	ClientID   ClientOrderID   `json:"client_id"`
+	AcceptedAt time.Time       `json:"accepted_at"`
+	Status     OrderStatus     `json:"status"`
 	Filled     decimal.Decimal `json:"filled"`
 	Remaining  decimal.Decimal `json:"remaining"`
 	AvgPrice   decimal.Decimal `json:"avg_price"`

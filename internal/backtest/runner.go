@@ -144,11 +144,11 @@ type portfolio struct {
 }
 
 type openPosition struct {
-	OpenedAt    time.Time
-	Symbol      string
-	Notional    decimal.Decimal
-	Funding     decimal.Decimal // accumulated USDC funding on this position
-	OpenFees    decimal.Decimal
+	OpenedAt time.Time
+	Symbol   string
+	Notional decimal.Decimal
+	Funding  decimal.Decimal // accumulated USDC funding on this position
+	OpenFees decimal.Decimal
 }
 
 func newPortfolio(startingNAV decimal.Decimal) *portfolio {
@@ -167,9 +167,9 @@ func (p *portfolio) openPositions() []types.BasisPosition {
 	out := make([]types.BasisPosition, 0, len(p.positions))
 	for _, op := range p.positions {
 		out = append(out, types.BasisPosition{
-			ID:               "bt:" + op.Symbol,
-			Underlying:       op.Symbol,
-			State:            types.BasisStateOpen,
+			ID:         "bt:" + op.Symbol,
+			Underlying: op.Symbol,
+			State:      types.BasisStateOpen,
 			Legs: []types.BasisLeg{
 				{Kind: types.BasisLegPerp, Symbol: op.Symbol, Qty: op.Notional, AvgPrice: decimal.NewFromInt(1)},
 				{Kind: types.BasisLegSpot, Qty: op.Notional, AvgPrice: decimal.NewFromInt(1)},
@@ -262,4 +262,3 @@ func closeFees(notional decimal.Decimal, c Costs) decimal.Decimal {
 	bps := decimal.NewFromInt(int64(c.PerpFeeBps + c.SwapFeeBps + c.SlippageBps))
 	return notional.Mul(bps).Div(decimal.NewFromInt(10_000)).Add(c.GasUSDPerSwap)
 }
-

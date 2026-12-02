@@ -18,7 +18,7 @@ func TestQuote_BuildsURL(t *testing.T) {
 			"inputMint":            "USDC",
 			"outputMint":           "WIF",
 			"inAmount":             "1000000",
-			"outAmount":             "5000000",
+			"outAmount":            "5000000",
 			"otherAmountThreshold": "4900000",
 			"swapMode":             "ExactIn",
 			"slippageBps":          50,
@@ -111,8 +111,8 @@ func TestAPIKeyHeader(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		got = r.Header.Get("x-api-key")
 		_ = json.NewEncoder(w).Encode(map[string]any{
-			"inputMint":  "a", "outputMint": "b",
-			"inAmount":  "1", "outAmount": "1", "otherAmountThreshold": "1",
+			"inputMint": "a", "outputMint": "b",
+			"inAmount": "1", "outAmount": "1", "otherAmountThreshold": "1",
 			"swapMode": "ExactIn", "slippageBps": 50,
 			"priceImpactPct": "0", "routePlan": []any{},
 		})

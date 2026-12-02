@@ -98,17 +98,17 @@ when the daemon hasn't ticked recently or you want a fresh number.`,
 }
 
 type pnlSummaryRow struct {
-	AgentID            string          `json:"agent_id"`
-	Strategy           string          `json:"strategy"`
-	Mode               string          `json:"mode"`
-	Status             string          `json:"status"`
-	OpenPositions      int             `json:"open_positions"`
-	NAVUSDC            decimal.Decimal `json:"nav_usdc"`
-	RealizedUSDC       decimal.Decimal `json:"realized_usdc"`
-	UnrealizedUSDC     decimal.Decimal `json:"unrealized_usdc"`
-	GasUSDC            decimal.Decimal `json:"gas_usdc"`
-	SnapshotAt         time.Time       `json:"snapshot_at"`
-	Source             string          `json:"source"` // "snapshot" | "live"
+	AgentID        string          `json:"agent_id"`
+	Strategy       string          `json:"strategy"`
+	Mode           string          `json:"mode"`
+	Status         string          `json:"status"`
+	OpenPositions  int             `json:"open_positions"`
+	NAVUSDC        decimal.Decimal `json:"nav_usdc"`
+	RealizedUSDC   decimal.Decimal `json:"realized_usdc"`
+	UnrealizedUSDC decimal.Decimal `json:"unrealized_usdc"`
+	GasUSDC        decimal.Decimal `json:"gas_usdc"`
+	SnapshotAt     time.Time       `json:"snapshot_at"`
+	Source         string          `json:"source"` // "snapshot" | "live"
 }
 
 func summaryFor(c *cobra.Command, ctx context.Context, s *agent.Store, a agent.Agent, live bool) (pnlSummaryRow, error) {

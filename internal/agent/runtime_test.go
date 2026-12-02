@@ -31,7 +31,7 @@ type scriptedStrategy struct {
 	decision strategy.Decision
 }
 
-func (s *scriptedStrategy) Name() string                                       { return s.name }
+func (s *scriptedStrategy) Name() string                                           { return s.name }
 func (s *scriptedStrategy) Warmup(_ context.Context, _ strategy.WarmupInput) error { return nil }
 func (s *scriptedStrategy) Decide(_ context.Context, _ strategy.DecisionInput) (strategy.Decision, error) {
 	return s.decision, nil
@@ -173,7 +173,7 @@ type captureStrategy struct {
 	calls     int
 }
 
-func (s *captureStrategy) Name() string                                          { return "capture" }
+func (s *captureStrategy) Name() string                                           { return "capture" }
 func (s *captureStrategy) Warmup(_ context.Context, _ strategy.WarmupInput) error { return nil }
 func (s *captureStrategy) Decide(_ context.Context, in strategy.DecisionInput) (strategy.Decision, error) {
 	*s.captured = append(*s.captured, in)
@@ -225,8 +225,8 @@ func TestReconcileOpenBasis_SkipsHalfOpenAfterFailedSwap(t *testing.T) {
 	}
 	// swap failed (WIF not in swapOK), order succeeded
 	r.reconcileOpenBasis(context.Background(), time.Now(), "decX", dec,
-		map[string]bool{},                  // swapOK: empty → swap failed
-		map[string]bool{"WIF": true})       // orderOK: WIF placed
+		map[string]bool{},            // swapOK: empty → swap failed
+		map[string]bool{"WIF": true}) // orderOK: WIF placed
 	if got := len(r.snapshotOpenBasis()); got != 0 {
 		t.Errorf("expected NO basis when swap failed, got %d", got)
 	}

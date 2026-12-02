@@ -9,16 +9,16 @@ import (
 
 // HealthResponse is the JSON shape returned from /v1/health.
 type HealthResponse struct {
-	Status   string                 `json:"status"`              // ok | degraded
-	Service  string                 `json:"service"`             // permafrostd
-	Time     time.Time              `json:"time"`                // server time, RFC3339
-	Checks   map[string]CheckResult `json:"checks"`              // dependency checks
-	Version  string                 `json:"version,omitempty"`   // build version (set at link time)
+	Status  string                 `json:"status"`            // ok | degraded
+	Service string                 `json:"service"`           // permafrostd
+	Time    time.Time              `json:"time"`              // server time, RFC3339
+	Checks  map[string]CheckResult `json:"checks"`            // dependency checks
+	Version string                 `json:"version,omitempty"` // build version (set at link time)
 }
 
 // CheckResult is the per-dependency health summary.
 type CheckResult struct {
-	Status string `json:"status"`         // ok | error | unconfigured
+	Status string `json:"status"` // ok | error | unconfigured
 	Detail string `json:"detail,omitempty"`
 }
 

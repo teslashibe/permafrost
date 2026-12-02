@@ -527,4 +527,3 @@ func (l *Loader) LoadAndStartRunning(ctx context.Context) (int, error) {
 	}
 	return started, nil
 }
-

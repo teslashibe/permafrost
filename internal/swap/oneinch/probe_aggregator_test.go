@@ -28,8 +28,8 @@ import (
 	"github.com/shopspring/decimal"
 
 	"github.com/teslashibe/permafrost/internal/chain/evm"
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 const (

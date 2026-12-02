@@ -9,14 +9,14 @@ import (
 // RiskLimits captures the hard limits applied to a single agent. All values
 // are evaluated in USDC unless noted.
 type RiskLimits struct {
-	MaxNotionalPerLeg       decimal.Decimal `json:"max_notional_per_leg"`
-	MaxTotalBasisExposure   decimal.Decimal `json:"max_total_basis_exposure"`
-	MaxSwapsPerMin          int             `json:"max_swaps_per_min"`
-	MaxOrdersPerMin         int             `json:"max_orders_per_min"`
-	MaxDailyLoss            decimal.Decimal `json:"max_daily_loss"`
-	MaxSpotSlippageBps      int             `json:"max_spot_slippage_bps"`
-	MaxEntryBasisBps        int             `json:"max_entry_basis_bps"`
-	MaxConcurrentPositions  int             `json:"max_concurrent_positions"`
+	MaxNotionalPerLeg      decimal.Decimal `json:"max_notional_per_leg"`
+	MaxTotalBasisExposure  decimal.Decimal `json:"max_total_basis_exposure"`
+	MaxSwapsPerMin         int             `json:"max_swaps_per_min"`
+	MaxOrdersPerMin        int             `json:"max_orders_per_min"`
+	MaxDailyLoss           decimal.Decimal `json:"max_daily_loss"`
+	MaxSpotSlippageBps     int             `json:"max_spot_slippage_bps"`
+	MaxEntryBasisBps       int             `json:"max_entry_basis_bps"`
+	MaxConcurrentPositions int             `json:"max_concurrent_positions"`
 }
 
 // VerdictKind is the outcome of a risk check.

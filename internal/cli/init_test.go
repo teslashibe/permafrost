@@ -64,11 +64,11 @@ func TestRunInit_FreshHappyPath(t *testing.T) {
 	envPath := filepath.Join(dir, "env")
 
 	p := &scriptedPrompter{answers: []string{
-		"Captain Pole",   // callsign
-		cfgPath,          // config path
-		keystorePath,     // keystore path
-		envPath,          // env path
-		"n",              // skip inference setup
+		"Captain Pole", // callsign
+		cfgPath,        // config path
+		keystorePath,   // keystore path
+		envPath,        // env path
+		"n",            // skip inference setup
 	}}
 	var out bytes.Buffer
 	err := runInit(&out, p, initOptions{Theme: "arctic"})
@@ -89,10 +89,10 @@ func TestRunInit_FreshHappyPath(t *testing.T) {
 
 	got := out.String()
 	for _, frag := range []string{
-		"Camp set up",            // arctic done message
-		"Next steps:",            // next-steps header
-		"permafrost doctor",      // doctor in next steps
-		"chainlist.org",          // EVM nudge
+		"Camp set up",       // arctic done message
+		"Next steps:",       // next-steps header
+		"permafrost doctor", // doctor in next steps
+		"chainlist.org",     // EVM nudge
 	} {
 		if !strings.Contains(got, frag) {
 			t.Errorf("output missing %q:\n%s", frag, got)
@@ -172,11 +172,11 @@ func TestRunInit_Idempotent(t *testing.T) {
 	}
 
 	p := &scriptedPrompter{answers: []string{
-		"",       // callsign default
-		cfgPath,  // config path (exists)
+		"",      // callsign default
+		cfgPath, // config path (exists)
 		filepath.Join(dir, "keystore.json"),
-		envPath,  // env path (exists)
-		"n",      // skip inference
+		envPath, // env path (exists)
+		"n",     // skip inference
 	}}
 	var out bytes.Buffer
 	if err := runInit(&out, p, initOptions{Theme: "arctic"}); err != nil {

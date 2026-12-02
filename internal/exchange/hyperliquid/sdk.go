@@ -13,8 +13,8 @@ import (
 	"github.com/shopspring/decimal"
 	hl "github.com/sonirico/go-hyperliquid"
 
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 // sdkClient lazily wraps sonirico/go-hyperliquid for write operations

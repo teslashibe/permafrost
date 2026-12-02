@@ -171,11 +171,11 @@ func (r *Runtime) Start(parent context.Context) error {
 func (r *Runtime) Warmup(ctx context.Context) error {
 	r.warmupOnce.Do(func() {
 		r.warmupErr = r.deps.Strategy.Warmup(ctx, strategy.WarmupInput{
-			AgentID:        r.agent.ID,
-			Universe:       r.agent.Universe,
-			Config:         r.agent.Config,
-			Now:            r.now(),
-			Services:       r.services(),
+			AgentID:  r.agent.ID,
+			Universe: r.agent.Universe,
+			Config:   r.agent.Config,
+			Now:      r.now(),
+			Services: r.services(),
 		})
 	})
 	return r.warmupErr

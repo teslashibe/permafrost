@@ -12,15 +12,15 @@ import "encoding/json"
 
 // chatRequest is the JSON body sent to /chat/completions.
 type chatRequest struct {
-	Model          string         `json:"model"`
-	Messages       []chatMessage  `json:"messages"`
-	Temperature    *float64       `json:"temperature,omitempty"`
-	TopP           *float64       `json:"top_p,omitempty"`
-	MaxTokens      *int           `json:"max_tokens,omitempty"`
-	Stop           []string       `json:"stop,omitempty"`
-	User           string         `json:"user,omitempty"`
-	Tools          []chatTool     `json:"tools,omitempty"`
-	ResponseFormat *responseFmt   `json:"response_format,omitempty"`
+	Model          string        `json:"model"`
+	Messages       []chatMessage `json:"messages"`
+	Temperature    *float64      `json:"temperature,omitempty"`
+	TopP           *float64      `json:"top_p,omitempty"`
+	MaxTokens      *int          `json:"max_tokens,omitempty"`
+	Stop           []string      `json:"stop,omitempty"`
+	User           string        `json:"user,omitempty"`
+	Tools          []chatTool    `json:"tools,omitempty"`
+	ResponseFormat *responseFmt  `json:"response_format,omitempty"`
 }
 
 type chatMessage struct {

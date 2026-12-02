@@ -138,11 +138,11 @@ func TestDecide_NoUSDCMappingForChain(t *testing.T) {
 // when given the wrong type.
 func TestParseConfig_TypeErrors(t *testing.T) {
 	cases := []map[string]any{
-		{"asset": 42},                       // not a string
-		{"chain": true},                     // not a string
-		{"usdc_per_tick": []int{1}},         // not a number-ish
-		{"interval_secs": "abc"},            // not a number-ish
-		{"slippage_bps": map[string]any{}},  // not a number-ish
+		{"asset": 42},                      // not a string
+		{"chain": true},                    // not a string
+		{"usdc_per_tick": []int{1}},        // not a number-ish
+		{"interval_secs": "abc"},           // not a number-ish
+		{"slippage_bps": map[string]any{}}, // not a number-ish
 	}
 	for i, c := range cases {
 		if _, err := parseConfig(c); err == nil {

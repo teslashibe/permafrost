@@ -13,8 +13,8 @@ import (
 
 	"github.com/teslashibe/permafrost/internal/chain/evm"
 	"github.com/teslashibe/permafrost/internal/swap"
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 // VenueName is the registered identifier of this SwapVenue.

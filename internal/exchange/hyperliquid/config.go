@@ -7,7 +7,7 @@
 //   - client.go  — Thin POST client for /info and /exchange.
 //   - venue.go   — Venue implementation (read-only operations).
 //   - sign.go    — Action signing helpers; full EIP-712 signing wires up
-//                  in M4 once the wallet package ships real signers.
+//     in M4 once the wallet package ships real signers.
 //   - ws.go      — WebSocket subscription manager.
 package hyperliquid
 

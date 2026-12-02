@@ -21,7 +21,7 @@ type clearinghouseStateResp struct {
 	AssetPositions []struct {
 		Position struct {
 			Coin           string `json:"coin"`
-			Szi            string `json:"szi"`              // signed size, base units
+			Szi            string `json:"szi"` // signed size, base units
 			EntryPx        string `json:"entryPx"`
 			LiquidationPx  string `json:"liquidationPx"`
 			MarginUsed     string `json:"marginUsed"`
@@ -86,7 +86,7 @@ type universeItem struct {
 // assetCtx is one row in the second element of metaAndAssetCtxs. It
 // corresponds 1:1 with universe[i] by index.
 type assetCtx struct {
-	Funding      string   `json:"funding"`       // per-hour funding rate, fractional
+	Funding      string   `json:"funding"` // per-hour funding rate, fractional
 	OpenInterest string   `json:"openInterest"`
 	PrevDayPx    string   `json:"prevDayPx"`
 	DayNtlVlm    string   `json:"dayNtlVlm"`

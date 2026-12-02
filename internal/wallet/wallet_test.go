@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet/noop"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 func TestNoopSigner(t *testing.T) {

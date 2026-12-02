@@ -151,8 +151,8 @@ func (s *Strategy) Decide(_ context.Context, in strategy.DecisionInput) (strateg
 	}
 	s.lastBuyAt = in.Now
 	return strategy.Decision{
-		Swaps: []types.SwapIntent{intent},
-		Notes: fmt.Sprintf("dca buy: %s USDC → %s on %s", s.cfg.USDCPerTick, intent.OutToken.Symbol, s.cfg.Chain),
+		Swaps:      []types.SwapIntent{intent},
+		Notes:      fmt.Sprintf("dca buy: %s USDC → %s on %s", s.cfg.USDCPerTick, intent.OutToken.Symbol, s.cfg.Chain),
 		Confidence: 1.0, // deterministic strategy; always confident in its own decision
 	}, nil
 }

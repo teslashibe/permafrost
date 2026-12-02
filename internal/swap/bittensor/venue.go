@@ -102,8 +102,9 @@ func (v *Venue) Chain() types.ChainID { return types.ChainBittensor }
 // and returns a real expected fill including fee and AMM slippage.
 //
 // Convention:
-//   InToken.Mint="TAO",  OutToken.Mint="SN8"  ⇒ buy SN8 alpha with TAO
-//   InToken.Mint="SN8",  OutToken.Mint="TAO"  ⇒ sell SN8 alpha for TAO
+//
+//	InToken.Mint="TAO",  OutToken.Mint="SN8"  ⇒ buy SN8 alpha with TAO
+//	InToken.Mint="SN8",  OutToken.Mint="TAO"  ⇒ sell SN8 alpha for TAO
 func (v *Venue) Quote(ctx context.Context, req types.QuoteRequest) (types.Quote, error) {
 	netuid, isBuy, err := parseSubnetMints(req.InToken.Mint, req.OutToken.Mint)
 	if err != nil {

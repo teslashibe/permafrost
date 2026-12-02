@@ -91,10 +91,10 @@ func TestSimpleReturn(t *testing.T) {
 	cases := []struct {
 		nav, dep, wit, want string
 	}{
-		{"1100", "1000", "0", "0.1"},     // +10%
-		{"900", "1000", "0", "-0.1"},     // -10%
-		{"1000", "0", "0", "0"},          // no contributions → 0
-		{"500", "1000", "500", "0"},      // contributed 500, NAV=500 → 0% return
+		{"1100", "1000", "0", "0.1"}, // +10%
+		{"900", "1000", "0", "-0.1"}, // -10%
+		{"1000", "0", "0", "0"},      // no contributions → 0
+		{"500", "1000", "500", "0"},  // contributed 500, NAV=500 → 0% return
 	}
 	for _, c := range cases {
 		got := SimpleReturn(NAVSnapshot{

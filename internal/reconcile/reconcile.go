@@ -46,8 +46,8 @@ type Drift struct {
 	AgentID    string          `json:"agent_id"`
 	BasisKey   string          `json:"basis_key"`
 	Underlying string          `json:"underlying"`
-	Leg        string          `json:"leg"`        // "spot" | "perp"
-	Field      string          `json:"field"`      // "qty" | "exists" | "side"
+	Leg        string          `json:"leg"`   // "spot" | "perp"
+	Field      string          `json:"field"` // "qty" | "exists" | "side"
 	Expected   decimal.Decimal `json:"expected"`
 	Actual     decimal.Decimal `json:"actual"`
 	Diff       decimal.Decimal `json:"diff"`
@@ -60,7 +60,7 @@ type Report struct {
 	GeneratedAt time.Time `json:"generated_at"`
 	AgentsCount int       `json:"agents_count"`
 	OpenBasis   int       `json:"open_basis"`
-	OK          int       `json:"ok"`         // basis positions with no drift
+	OK          int       `json:"ok"` // basis positions with no drift
 	Drifts      []Drift   `json:"drifts"`
 }
 

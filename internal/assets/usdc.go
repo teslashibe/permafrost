@@ -13,7 +13,7 @@ import "github.com/teslashibe/permafrost/pkg/types"
 //   - Base     — Circle's native USDC on Base (NOT USDbC, which is bridged)
 //   - Avalanche — Circle's native USDC on Avalanche C-Chain
 //   - BSC      — Binance-Peg USDC (BSC has no native USDC; pegged is the
-//               de-facto liquid one)
+//     de-facto liquid one)
 //
 // Lives in internal/assets so framework code (the killswitch's
 // LiquidateSpot path) can use it without importing a strategy.

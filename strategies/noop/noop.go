@@ -17,8 +17,8 @@ type Strategy struct{}
 // New constructs a no-op strategy. The cfg argument is ignored.
 func New(_ map[string]any) (strategy.Strategy, error) { return &Strategy{}, nil }
 
-func (Strategy) Name() string                                                       { return Name }
-func (Strategy) Warmup(context.Context, strategy.WarmupInput) error                 { return nil }
+func (Strategy) Name() string                                       { return Name }
+func (Strategy) Warmup(context.Context, strategy.WarmupInput) error { return nil }
 func (Strategy) Decide(context.Context, strategy.DecisionInput) (strategy.Decision, error) {
 	return strategy.Decision{Notes: "noop"}, nil
 }

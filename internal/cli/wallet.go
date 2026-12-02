@@ -11,8 +11,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 func init() { addCommandFactory(newWalletCmd) }
@@ -90,26 +90,26 @@ func newWalletGenerateCmd() *cobra.Command {
 				}
 				ks.SetSolana(s)
 				fmt.Println("solana       " + s.Address())
-		case types.ChainHyperliquid:
-			s, err := wallet.GenerateHyperliquidKey()
-			if err != nil {
-				return err
+			case types.ChainHyperliquid:
+				s, err := wallet.GenerateHyperliquidKey()
+				if err != nil {
+					return err
+				}
+				ks.SetHyperliquid(s)
+				fmt.Println("hyperliquid  " + s.Address())
+			case types.ChainBittensor:
+				s, err := wallet.GenerateBittensorKey()
+				if err != nil {
+					return err
+				}
+				ks.SetBittensor(s)
+				fmt.Println("bittensor    " + s.Address())
+				fmt.Println("\nFund this address with TAO before trading. Send TAO from")
+				fmt.Println("an exchange (Coinbase, Kraken, MEXC) or another Bittensor wallet.")
+			default:
+				return fmt.Errorf("unknown chain %q (use solana | hyperliquid | bittensor)", chain)
 			}
-			ks.SetHyperliquid(s)
-			fmt.Println("hyperliquid  " + s.Address())
-		case types.ChainBittensor:
-			s, err := wallet.GenerateBittensorKey()
-			if err != nil {
-				return err
-			}
-			ks.SetBittensor(s)
-			fmt.Println("bittensor    " + s.Address())
-			fmt.Println("\nFund this address with TAO before trading. Send TAO from")
-			fmt.Println("an exchange (Coinbase, Kraken, MEXC) or another Bittensor wallet.")
-		default:
-			return fmt.Errorf("unknown chain %q (use solana | hyperliquid | bittensor)", chain)
-		}
-		return ks.Save()
+			return ks.Save()
 		},
 	}
 	cmd.Flags().StringVar(&chain, "chain", "", "chain (solana | hyperliquid | bittensor)")
@@ -169,24 +169,24 @@ func newWalletImportCmd() *cobra.Command {
 				}
 				ks.SetSolana(s)
 				fmt.Println("solana       " + s.Address())
-		case types.ChainHyperliquid:
-			s, err := wallet.NewHyperliquidSignerFromHex(text)
-			if err != nil {
-				return err
+			case types.ChainHyperliquid:
+				s, err := wallet.NewHyperliquidSignerFromHex(text)
+				if err != nil {
+					return err
+				}
+				ks.SetHyperliquid(s)
+				fmt.Println("hyperliquid  " + s.Address())
+			case types.ChainBittensor:
+				s, err := parseBittensorImport(text)
+				if err != nil {
+					return err
+				}
+				ks.SetBittensor(s)
+				fmt.Println("bittensor    " + s.Address())
+			default:
+				return fmt.Errorf("unknown chain %q (use solana | hyperliquid | bittensor)", chain)
 			}
-			ks.SetHyperliquid(s)
-			fmt.Println("hyperliquid  " + s.Address())
-		case types.ChainBittensor:
-			s, err := parseBittensorImport(text)
-			if err != nil {
-				return err
-			}
-			ks.SetBittensor(s)
-			fmt.Println("bittensor    " + s.Address())
-		default:
-			return fmt.Errorf("unknown chain %q (use solana | hyperliquid | bittensor)", chain)
-		}
-		return ks.Save()
+			return ks.Save()
 		},
 	}
 	cmd.Flags().StringVar(&chain, "chain", "", "chain (solana | hyperliquid | bittensor)")

@@ -22,15 +22,15 @@ const (
 )
 
 type Config struct {
-	Env        Env              `mapstructure:"env"`
-	Server     ServerConfig     `mapstructure:"server"`
-	Logging    LoggingConfig    `mapstructure:"logging"`
-	Database   DatabaseConfig   `mapstructure:"database"`
-	Inference  InferenceConfig  `mapstructure:"inference"`
-	Wallet     WalletConfig     `mapstructure:"wallet"`
-	Solana     SolanaConfig     `mapstructure:"solana"`
-	EVM        EVMConfig        `mapstructure:"evm"`
-	Bittensor  BittensorConfig  `mapstructure:"bittensor"`
+	Env       Env             `mapstructure:"env"`
+	Server    ServerConfig    `mapstructure:"server"`
+	Logging   LoggingConfig   `mapstructure:"logging"`
+	Database  DatabaseConfig  `mapstructure:"database"`
+	Inference InferenceConfig `mapstructure:"inference"`
+	Wallet    WalletConfig    `mapstructure:"wallet"`
+	Solana    SolanaConfig    `mapstructure:"solana"`
+	EVM       EVMConfig       `mapstructure:"evm"`
+	Bittensor BittensorConfig `mapstructure:"bittensor"`
 }
 
 type ServerConfig struct {
@@ -52,7 +52,7 @@ type DatabaseConfig struct {
 // InferenceConfig holds the named OpenAI-compatible providers and the default
 // provider used when one is not specified.
 type InferenceConfig struct {
-	Default   string                            `mapstructure:"default"`
+	Default   string                             `mapstructure:"default"`
 	Providers map[string]InferenceProviderConfig `mapstructure:"providers"`
 }
 
@@ -68,20 +68,20 @@ type InferenceProviderConfig struct {
 
 // WalletConfig configures the local encrypted keystore.
 type WalletConfig struct {
-	KeystorePath  string `mapstructure:"keystore_path"`   // defaults to ~/.permafrost/keystore.json
-	PassphraseEnv string `mapstructure:"passphrase_env"`  // env var holding the passphrase
+	KeystorePath  string `mapstructure:"keystore_path"`  // defaults to ~/.permafrost/keystore.json
+	PassphraseEnv string `mapstructure:"passphrase_env"` // env var holding the passphrase
 }
 
 // SolanaConfig configures the Solana RPC + Jupiter + Jito stack used by the
 // jupiter SwapVenue.
 type SolanaConfig struct {
-	RPCURL                       string `mapstructure:"rpc_url"`
-	JupiterAPIKey                string `mapstructure:"jupiter_api_key"`
-	JupiterBaseURL               string `mapstructure:"jupiter_base_url"`
-	SubmitMode                   string `mapstructure:"submit_mode"`              // "jito" (default) | "rpc"
-	JitoBundleURL                string `mapstructure:"jito_bundle_url"`
-	PriorityFeeMicroLamports     uint64 `mapstructure:"priority_fee_micro_lamports"`
-	ConfirmationTimeoutSecs      int    `mapstructure:"confirmation_timeout_secs"`
+	RPCURL                   string `mapstructure:"rpc_url"`
+	JupiterAPIKey            string `mapstructure:"jupiter_api_key"`
+	JupiterBaseURL           string `mapstructure:"jupiter_base_url"`
+	SubmitMode               string `mapstructure:"submit_mode"` // "jito" (default) | "rpc"
+	JitoBundleURL            string `mapstructure:"jito_bundle_url"`
+	PriorityFeeMicroLamports uint64 `mapstructure:"priority_fee_micro_lamports"`
+	ConfirmationTimeoutSecs  int    `mapstructure:"confirmation_timeout_secs"`
 }
 
 // EVMConfig configures the EVM swap stack: a shared 1inch API key plus
@@ -99,12 +99,12 @@ type SolanaConfig struct {
 //	    avalanche: { rpc_url: https://api.avax.network/ext/bc/C/rpc }
 //	    bsc:      { rpc_url: https://bsc-dataseed.binance.org }
 type EVMConfig struct {
-	OneInchAPIKey           string                       `mapstructure:"oneinch_api_key"`
-	OneInchAPIKeyEnv        string                       `mapstructure:"oneinch_api_key_env"`
-	OneInchBaseURL          string                       `mapstructure:"oneinch_base_url"`
-	DefaultSlippageBps      int                          `mapstructure:"default_slippage_bps"`
-	ConfirmationTimeoutSecs int                          `mapstructure:"confirmation_timeout_secs"`
-	Chains                  map[string]EVMChainConfig    `mapstructure:"chains"`
+	OneInchAPIKey           string                    `mapstructure:"oneinch_api_key"`
+	OneInchAPIKeyEnv        string                    `mapstructure:"oneinch_api_key_env"`
+	OneInchBaseURL          string                    `mapstructure:"oneinch_base_url"`
+	DefaultSlippageBps      int                       `mapstructure:"default_slippage_bps"`
+	ConfirmationTimeoutSecs int                       `mapstructure:"confirmation_timeout_secs"`
+	Chains                  map[string]EVMChainConfig `mapstructure:"chains"`
 }
 
 // EVMChainConfig is the per-chain block under evm.chains.{name}.

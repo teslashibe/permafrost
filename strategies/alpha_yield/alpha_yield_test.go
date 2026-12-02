@@ -20,9 +20,9 @@ func TestRegistered(t *testing.T) {
 
 func TestRelativeStdDev(t *testing.T) {
 	cases := []struct {
-		name    string
-		prices  []float64
-		want    float64
+		name      string
+		prices    []float64
+		want      float64
 		tolerance float64
 	}{
 		{"flat", []float64{1, 1, 1, 1}, 0, 0.001},

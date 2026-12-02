@@ -78,36 +78,36 @@ const (
 //     the position closed RIGHT NOW
 //     = (SpotValue − SpotCostBasis) + PerpUnrealized + FundingAccrued − GasPaid
 type BasisValuation struct {
-	BasisKey            string          `json:"basis_key"`
-	Underlying          string          `json:"underlying"`
-	Chain               types.ChainID   `json:"chain"`
-	OpenedAt            time.Time       `json:"opened_at"`
-	SpotQty             decimal.Decimal `json:"spot_qty"`
-	SpotMarkUSDC        decimal.Decimal `json:"spot_mark_usdc"`
-	SpotValueUSDC       decimal.Decimal `json:"spot_value_usdc"`
-	SpotCostBasisUSDC   decimal.Decimal `json:"spot_cost_basis_usdc"`
-	PerpSize            decimal.Decimal `json:"perp_size"`
-	PerpEntryPrice      decimal.Decimal `json:"perp_entry_price"`
-	PerpMarkUSDC        decimal.Decimal `json:"perp_mark_usdc"`
-	PerpUnrealizedUSDC  decimal.Decimal `json:"perp_unrealized_usdc"`
-	FundingAccruedUSDC  decimal.Decimal `json:"funding_accrued_usdc"`
-	GasPaidUSDC         decimal.Decimal `json:"gas_paid_usdc"`
-	NetUnrealizedUSDC   decimal.Decimal `json:"net_unrealized_usdc"`
-	Status              ValuationStatus `json:"status"`
+	BasisKey           string          `json:"basis_key"`
+	Underlying         string          `json:"underlying"`
+	Chain              types.ChainID   `json:"chain"`
+	OpenedAt           time.Time       `json:"opened_at"`
+	SpotQty            decimal.Decimal `json:"spot_qty"`
+	SpotMarkUSDC       decimal.Decimal `json:"spot_mark_usdc"`
+	SpotValueUSDC      decimal.Decimal `json:"spot_value_usdc"`
+	SpotCostBasisUSDC  decimal.Decimal `json:"spot_cost_basis_usdc"`
+	PerpSize           decimal.Decimal `json:"perp_size"`
+	PerpEntryPrice     decimal.Decimal `json:"perp_entry_price"`
+	PerpMarkUSDC       decimal.Decimal `json:"perp_mark_usdc"`
+	PerpUnrealizedUSDC decimal.Decimal `json:"perp_unrealized_usdc"`
+	FundingAccruedUSDC decimal.Decimal `json:"funding_accrued_usdc"`
+	GasPaidUSDC        decimal.Decimal `json:"gas_paid_usdc"`
+	NetUnrealizedUSDC  decimal.Decimal `json:"net_unrealized_usdc"`
+	Status             ValuationStatus `json:"status"`
 }
 
 // AgentNAV is the snapshot persisted to agent_nav_snapshots.
 type AgentNAV struct {
-	Time                 time.Time        `json:"time"`
-	AgentID              string           `json:"agent_id"`
-	NAVUSDC              decimal.Decimal  `json:"nav_usdc"`
-	SpotValueUSDC        decimal.Decimal  `json:"spot_value_usdc"`
-	PerpUnrealizedUSDC   decimal.Decimal  `json:"perp_unrealized_usdc"`
-	FundingAccruedUSDC   decimal.Decimal  `json:"funding_accrued_usdc"`
-	RealizedPnLUSDC      decimal.Decimal  `json:"realized_pnl_usdc"`
-	CumulativeGasUSDC    decimal.Decimal  `json:"cumulative_gas_usdc"`
-	OpenPositions        int              `json:"open_positions"`
-	Positions            []BasisValuation `json:"positions"`
+	Time               time.Time        `json:"time"`
+	AgentID            string           `json:"agent_id"`
+	NAVUSDC            decimal.Decimal  `json:"nav_usdc"`
+	SpotValueUSDC      decimal.Decimal  `json:"spot_value_usdc"`
+	PerpUnrealizedUSDC decimal.Decimal  `json:"perp_unrealized_usdc"`
+	FundingAccruedUSDC decimal.Decimal  `json:"funding_accrued_usdc"`
+	RealizedPnLUSDC    decimal.Decimal  `json:"realized_pnl_usdc"`
+	CumulativeGasUSDC  decimal.Decimal  `json:"cumulative_gas_usdc"`
+	OpenPositions      int              `json:"open_positions"`
+	Positions          []BasisValuation `json:"positions"`
 }
 
 // History is the input the Engine needs from the agent.Store: cumulative
@@ -178,10 +178,10 @@ func (e *Engine) ValueAgent(ctx context.Context, agentID string, hist History) (
 
 func (e *Engine) valueOne(ctx context.Context, p types.BasisPosition, perpBySymbol map[string]types.Position) (BasisValuation, error) {
 	v := BasisValuation{
-		BasisKey:   p.Underlying,
-		Underlying: p.Underlying,
-		OpenedAt:   p.OpenedAt,
-		GasPaidUSDC: p.RealizedGas,
+		BasisKey:           p.Underlying,
+		Underlying:         p.Underlying,
+		OpenedAt:           p.OpenedAt,
+		GasPaidUSDC:        p.RealizedGas,
 		FundingAccruedUSDC: p.RealizedFunding,
 	}
 

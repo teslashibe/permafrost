@@ -32,9 +32,9 @@ func TestRegistry_Build(t *testing.T) {
 	cfg := config.InferenceConfig{
 		Default: "openai",
 		Providers: map[string]config.InferenceProviderConfig{
-			"openai":  {BaseURL: "https://api.openai.com/v1", APIKeyEnv: "OPENAI_API_KEY"},
+			"openai":     {BaseURL: "https://api.openai.com/v1", APIKeyEnv: "OPENAI_API_KEY"},
 			"openrouter": {BaseURL: "https://openrouter.ai/api/v1", APIKey: "sk-direct"},
-			"ollama":  {BaseURL: "http://localhost:11434/v1"},
+			"ollama":     {BaseURL: "http://localhost:11434/v1"},
 		},
 	}
 	r, err := inference.NewRegistry(cfg, stubFactory)

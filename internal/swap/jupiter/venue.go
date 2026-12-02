@@ -14,8 +14,8 @@ import (
 
 	"github.com/teslashibe/permafrost/internal/chain/solana"
 	"github.com/teslashibe/permafrost/internal/swap"
-	"github.com/teslashibe/permafrost/pkg/types"
 	"github.com/teslashibe/permafrost/internal/wallet"
+	"github.com/teslashibe/permafrost/pkg/types"
 )
 
 // SubmitMode controls how signed transactions are submitted on-chain.
@@ -35,24 +35,24 @@ const VenueName = "jupiter"
 // the supplied wallet.Signer (must be a *wallet.SolanaSigner) and submitting
 // via either Jito bundles or plain sendTransaction.
 type Venue struct {
-	jup        *Client
-	rpc        *solana.Client
-	jito       *solana.JitoClient
-	signer     wallet.Signer
-	mode       SubmitMode
+	jup         *Client
+	rpc         *solana.Client
+	jito        *solana.JitoClient
+	signer      wallet.Signer
+	mode        SubmitMode
 	priorityFee uint64 // microLamports per CU; 0 disables
 	pollTimeout time.Duration
 }
 
 // Config configures a Venue.
 type Config struct {
-	JupiterAPIKey       string        // optional
-	JupiterBaseURL      string        // optional override
-	RPCURL              string        // required (Helius, Triton, public, ...)
-	JitoBundleURL       string        // required if Mode == SubmitJito
-	Mode                SubmitMode    // defaults to SubmitJito
-	PriorityFeeMicroLamports uint64   // optional priority-fee budget
-	PollTimeout         time.Duration // confirmation poll budget; default 90s
+	JupiterAPIKey            string        // optional
+	JupiterBaseURL           string        // optional override
+	RPCURL                   string        // required (Helius, Triton, public, ...)
+	JitoBundleURL            string        // required if Mode == SubmitJito
+	Mode                     SubmitMode    // defaults to SubmitJito
+	PriorityFeeMicroLamports uint64        // optional priority-fee budget
+	PollTimeout              time.Duration // confirmation poll budget; default 90s
 }
 
 // New constructs a Venue.
@@ -79,10 +79,10 @@ func New(cfg Config, signer wallet.Signer) (*Venue, error) {
 	}
 
 	v := &Venue{
-		jup:        NewClient(WithBaseURL(cfg.JupiterBaseURL), WithAPIKey(cfg.JupiterAPIKey)),
-		rpc:        solana.NewClient(cfg.RPCURL),
-		signer:     signer,
-		mode:       mode,
+		jup:         NewClient(WithBaseURL(cfg.JupiterBaseURL), WithAPIKey(cfg.JupiterAPIKey)),
+		rpc:         solana.NewClient(cfg.RPCURL),
+		signer:      signer,
+		mode:        mode,
 		priorityFee: cfg.PriorityFeeMicroLamports,
 		pollTimeout: pollTO,
 	}
